@@ -1,0 +1,21 @@
+.techfor-pwa {
+    margin: 0 0 1rem;
+    padding: .75rem;
+    font-size: .875em;
+    line-height: 1.5;
+    background: var(--card-background, #fff);
+    color: var(--card-text-color-main, #222);
+    border-radius: var(--card-border-radius, .5rem);
+}
+.techfor-pwa button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: .35rem;
+    padding: .35rem .55rem;
+    cursor: pointer;
+}
+.techfor-pwa button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.techfor-pwa p { margin: .4rem 0 0; }
+.techfor-pwa [hidden] { display: none; }
