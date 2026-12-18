@@ -4,6 +4,7 @@ date: 2026-12-18
 draft: false
 slug: "ai-shaped-organization"
 author: "สุริยา สนภู่"
+image: cover.webp
 categories:
     - Leadership
     - Technology
