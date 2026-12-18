@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 250" role="img" aria-labelledby="title desc">
+<title id="title">AI-shaped organization</title><desc id="desc">Business value guides workflow design and the allocation of work to people and AI.</desc>
+<rect width="900" height="250" rx="20" fill="#101d30"/>
+<g font-family="Arial, sans-serif" text-anchor="middle" fill="#eaf2ff">
+<text x="450" y="40" font-size="22" font-weight="bold">AI-Shaped Organization</text>
+<g fill="#203b55" stroke="#63c7c2" stroke-width="2"><rect x="35" y="80" width="235" height="112" rx="14"/><rect x="333" y="80" width="235" height="112" rx="14"/><rect x="630" y="80" width="235" height="112" rx="14"/></g>
+<g font-size="20" font-weight="bold"><text x="152" y="123">Business value</text><text x="450" y="123">Workflow</text><text x="747" y="123">People + AI</text></g>
+<g font-size="15" fill="#b9d7e6"><text x="152" y="155">Define outcomes</text><text x="450" y="155">Map the work</text><text x="747" y="155">Assign responsibilities</text></g>
+<g stroke="#63c7c2" stroke-width="3" fill="none"><path d="M280 136h41m-9-8 9 8-9 8"/><path d="M578 136h40m-9-8 9 8-9 8"/></g>
+<text x="450" y="225" font-size="15" fill="#b9d7e6">Review outcomes and adapt continuously</text></g></svg>
