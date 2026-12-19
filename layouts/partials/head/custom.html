@@ -13,8 +13,6 @@
 <meta name="apple-mobile-web-app-title" content="{{ .Site.Title }}">
 <meta name="application-name" content="{{ .Site.Title }}">
 
-<!-- Install help and opt-in notifications, shared by both languages. -->
+<!-- Install help, shared by both languages. -->
 <link rel="stylesheet" href="{{ "assets/pwa/pwa.css" | relURL }}">
-<script defer src="{{ "assets/pwa/pwa.js" | relURL }}"
-        data-push-app="{{ getenv "HUGO_WEB_PUSH_APP_ID" }}"
-        data-push-worker="{{ "assets/pwa/push/OneSignalSDKWorker.js" | relURL }}"></script>
+<script defer src="{{ "assets/pwa/pwa.js" | relURL }}"></script>
