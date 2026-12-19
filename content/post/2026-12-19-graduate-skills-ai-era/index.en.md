@@ -15,7 +15,7 @@ tags:
 description: "Four skills for young professionals: deep expertise, cross-disciplinary thinking, AI literacy, and ownership."
 ---
 
-I came across a short video from The Secret Sauce about the kind of fresh graduates that companies are looking for. One idea caught my attention: being a versatile person with a strong area of expertise.
+I came across a short video featuring Ken Nakarin, CEO of THE STANDARD, from The Secret Sauce about the kind of fresh graduates that companies are looking for. One idea caught my attention: being a versatile person with a strong area of expertise.
 
 In the past, being able to do many different things was considered a useful advantage. Today, as AI helps us perform a wider range of tasks, versatility alone may no longer be enough.
 
@@ -69,4 +69,6 @@ In the end, the question is not only what kind of people organizations need, but
 
 ---
 
-**Source:** Inspired by the short video *เด็กจบใหม่แบบไหนที่บริษัทต้องการ?* (What kind of fresh graduates do companies need?), One Day with Ken, [The Secret Sauce](https://www.tiktok.com/@thesecretsauceth). This article expands on the ideas presented in the video and is not a transcript.
+**Content credit:** Ken Nakarin — CEO, THE STANDARD
+
+Inspired by the short video *เด็กจบใหม่แบบไหนที่บริษัทต้องการ?* (What kind of fresh graduates do companies need?), One Day with Ken, [The Secret Sauce](https://www.tiktok.com/@thesecretsauceth). This article expands on the ideas presented in the video and is not a transcript.
