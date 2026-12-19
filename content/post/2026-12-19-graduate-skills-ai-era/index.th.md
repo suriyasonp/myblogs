@@ -4,6 +4,7 @@ date: 2026-12-19
 draft: false
 slug: "graduate-skills-in-the-ai-era"
 author: "สุริยา สนภู่"
+image: cover.webp
 categories:
     - Leadership
     - Technology
@@ -22,6 +23,8 @@ description: "4 ทักษะที่คนรุ่นใหม่ควร�
 ในมุมของคนที่ทำงานด้าน Software Development และบริหารทีม ผู้เขียนอยากชวนน้อง ๆ ที่กำลังจะจบการศึกษา รวมถึงคนที่กำลังเริ่มต้นชีวิตการทำงาน มาลองพิจารณาทักษะ 4 ด้านนี้
 
 <!--more-->
+
+![อินโฟกราฟิก 4 ทักษะของคนรุ่นใหม่ในยุค AI: รู้ลึก รู้กว้าง ใช้ AI เป็น และมี Ownership](infographic-th.svg)
 
 ## 1. รู้ลึกในเรื่องใดเรื่องหนึ่ง (Deep Expertise)
 

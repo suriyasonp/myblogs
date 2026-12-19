@@ -4,6 +4,7 @@ date: 2026-12-19
 draft: false
 slug: "graduate-skills-in-the-ai-era"
 author: "Suriya Sonphu"
+image: cover.webp
 categories:
     - Leadership
     - Technology
@@ -22,6 +23,8 @@ In the past, being able to do many different things was considered a useful adva
 From my perspective as someone working in software development and leading a team, I would like to share four skills with students preparing to graduate and those starting their careers.
 
 <!--more-->
+
+![Infographic: four skills for graduates in the AI era — deep expertise, cross-disciplinary thinking, AI literacy and ownership](infographic-en.svg)
 
 ## 1. Develop deep expertise
 
