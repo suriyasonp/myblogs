@@ -13,7 +13,7 @@ tags:
     - Career Development
     - Future of Work
     - Learning
-description: "Four skills for young professionals: deep expertise, cross-disciplinary thinking, AI literacy, and ownership."
+description: "Four skills for young professionals in the AI era, and a perspective on growing in your career without losing yourself."
 ---
 
 I came across a short video featuring Ken Nakarin, CEO of THE STANDARD, from The Secret Sauce about the kind of fresh graduates that companies are looking for. One idea caught my attention: being a versatile person with a strong area of expertise.
@@ -58,6 +58,21 @@ When taking on a task, try to understand why it matters, what outcome is expecte
 
 Asking questions when something is unclear, experimenting, and taking responsibility for what we deliver are all part of professional growth.
 
+## Grow in your career without losing yourself
+
+Earlier this month, I shared a video of Dr. Arthit Ourairat, President of Rangsit University, with my team. It was his commencement address on December 6, 2026.
+
+Today, economic, business, social, political, and technological changes create uncertainty in our lives. Young professionals need to keep learning and adapting. However, one thing we should not forget is the importance of **growing while recognizing our own self-worth.**
+
+I would like to share a few lessons from his address with those starting their careers:
+
+- **Do not compare your journey with someone else's.** Everyone has different starting points, opportunities, and limitations. Progressing more slowly than others does not mean you have failed.
+- **Keep learning.** Build on your knowledge and experience, have the courage to think and make decisions, and adapt to a changing world.
+- **Give yourself time to rest and start again.** Learn from mistakes without letting them define your worth.
+- **Pass opportunities on to others.** As we grow, our knowledge and experience can help the people around us grow as well.
+
+In my view, career success is not measured only by our position, salary, or how quickly we advance. It is also about our happiness along the way, health, relationships, and the positive contributions we can make to others.
+
 ## My perspective
 
 Last September, I had the opportunity to return to Kasetsart University, Sriracha Campus, to conduct a Web Technology Development Basic Workshop. One thing I wanted to share with the students was the importance of understanding the fundamentals before focusing too much on tools.
@@ -72,6 +87,9 @@ In the end, the question is not only what kind of people organizations need, but
 
 ---
 
-**Content credit:** Ken Nakarin — CEO, THE STANDARD
+**Content credits**
 
-Inspired by the short video *เด็กจบใหม่แบบไหนที่บริษัทต้องการ?* (What kind of fresh graduates do companies need?), One Day with Ken, [The Secret Sauce](https://www.tiktok.com/@thesecretsauceth). This article expands on the ideas presented in the video and is not a transcript.
+- **Ken Nakarin — CEO, THE STANDARD:** Inspired by *เด็กจบใหม่แบบไหนที่บริษัทต้องการ?* (What kind of fresh graduates do companies need?), One Day with Ken, [The Secret Sauce](https://www.tiktok.com/@thesecretsauceth).
+- **Dr. Arthit Ourairat — President, Rangsit University:** Commencement address on December 6, 2026 ([speech coverage by VEST](https://thevest.news/society/rangsit-university-commencement-address)).
+
+This article expands on both sources from the author's perspective and is not a transcript.
