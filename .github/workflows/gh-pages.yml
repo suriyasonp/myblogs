@@ -30,8 +30,6 @@ jobs:
   # Build job
   build:
     runs-on: ubuntu-latest
-    outputs:
-      push_plan: ${{ steps.push-plan.outputs.created }}
     env:
       HUGO_VERSION: 0.147.5
     steps:
@@ -71,7 +69,6 @@ jobs:
         run: hugo version
       - name: Build with Hugo
         env:
-          HUGO_WEB_PUSH_APP_ID: ${{ vars.TECHFOR_WEB_PUSH_APP_ID }}
           # For maximum backward compatibility with Hugo modules
           HUGO_ENVIRONMENT: production
           HUGO_ENV: production
@@ -80,41 +77,6 @@ jobs:
             --gc \
             --minify \
             --baseURL "${{ steps.pages.outputs.base_url }}/"
-      - name: Plan push notifications
-        id: push-plan
-        if: github.event_name == 'push' && !github.event.forced && vars.TECHFOR_AUTO_WEB_PUSH == 'true'
-        env:
-          BEFORE: ${{ github.event.before }}
-          PAGES_BASE: ${{ steps.pages.outputs.base_url }}
-          HUGO_ENVIRONMENT: production
-        run: |
-          set -euo pipefail
-          if ! git merge-base --is-ancestor "$BEFORE" HEAD; then
-            echo "Previous revision not available; deliberately skipping notification."
-            exit 0
-          fi
-          mkdir -p "$RUNNER_TEMP/techfor-push"
-          previous="$RUNNER_TEMP/techfor-before"
-          trap 'git worktree remove --force "$previous" || true' EXIT
-          git worktree add --detach "$previous" "$BEFORE"
-          git -C "$previous" submodule update --init --recursive --depth 1
-          (cd "$previous" && HUGO_BASEURL="${PAGES_BASE%/}/" hugo list published) > "$RUNNER_TEMP/previous.csv"
-          HUGO_BASEURL="${PAGES_BASE%/}/" hugo list published > "$RUNNER_TEMP/current.csv"
-          git diff --name-status -z --find-renames "$BEFORE" HEAD -- content > "$RUNNER_TEMP/diff"
-          python3 scripts/article_push.py plan --before "$RUNNER_TEMP/previous.csv" \
-            --after "$RUNNER_TEMP/current.csv" --diff "$RUNNER_TEMP/diff" --public public \
-            --output "$RUNNER_TEMP/techfor-push/plan.json" --timestamp "$(git show -s --format=%cI HEAD)"
-          echo "created=true" >> "$GITHUB_OUTPUT"
-        # An alerts error must never prevent the blog itself from being published.
-        continue-on-error: true
-      - name: Upload notification plan
-        if: steps.push-plan.outputs.created == 'true'
-        uses: actions/upload-artifact@v4
-        continue-on-error: true
-        with:
-          name: techfor-push-plan
-          path: ${{ runner.temp }}/techfor-push/plan.json
-          retention-days: 7
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -132,27 +94,3 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-  # Separate from deployment; off unless the owner enables it.
-  notify:
-    if: github.event_name == 'push' && vars.TECHFOR_AUTO_WEB_PUSH == 'true' && needs.build.outputs.push_plan == 'true'
-    needs: [build, deploy]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
-        with:
-          name: techfor-push-plan
-      - name: Send alerts after successful deployment
-        env:
-          ONESIGNAL_APP_ID: ${{ vars.TECHFOR_WEB_PUSH_APP_ID }}
-          ONESIGNAL_API_KEY: ${{ secrets.TECHFOR_WEB_PUSH_API_KEY }}
-        run: |
-          # Do not replay a run older than OneSignal's idempotency window.
-          changed="$(git show -s --format=%ct HEAD)"
-          if (( $(date +%s) - changed > 604800 )); then
-            echo "Skipping alert: publication is older than seven days."
-            exit 0
-          fi
-          python3 scripts/article_push.py send plan.json
