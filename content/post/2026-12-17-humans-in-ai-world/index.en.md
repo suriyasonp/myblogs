@@ -12,7 +12,7 @@ tags:
     - Robotics
     - Human Agency
     - Future of Work
-image: cover.jpg
+image: cover-cropped.jpg
 description: "A reflection on life with AI and robots, with practical ways to preserve independent judgment, build skills, and make time for what matters."
 ---
 
