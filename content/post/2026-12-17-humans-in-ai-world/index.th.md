@@ -12,7 +12,7 @@ tags:
     - Robotics
     - Human Agency
     - Future of Work
-image: cover.jpg
+image: cover-cropped.jpg
 description: "ชวนมองอนาคตที่ AI และหุ่นยนต์อยู่ในทุกส่วนของชีวิต พร้อมแนวทางรักษาวิจารณญาณ พัฒนาทักษะ และใช้เวลากับสิ่งที่มีความหมาย"
 ---
 

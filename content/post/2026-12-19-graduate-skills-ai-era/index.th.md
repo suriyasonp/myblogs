@@ -4,7 +4,7 @@ date: 2026-12-19
 draft: false
 slug: "graduate-skills-in-the-ai-era"
 author: "สุริยา สนภู่"
-image: cover.webp
+image: cover-cropped.jpg
 categories:
     - Leadership
     - Technology
