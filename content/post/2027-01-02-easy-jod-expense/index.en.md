@@ -53,7 +53,47 @@ I did not need a full accounting system. I needed something I could use every da
 
 Keeping permanent records in your own Google Sheets does not mean data never passes through other services. The web app uses an authorized connected account through Sites, and it caches data in the browser. Expense details and attachments may be processed by the services operating the app. Review permissions, data policies and account settings before using sensitive records.
 
-## 3. Do you need ChatGPT Plus?
+## 3. System Design & Architecture
+
+Before building an app of your own, let's look at the design of Easy Jod Expense version 2027.1.0. The aim is to understand what happens behind the mobile interface, without having to build an entirely new database system.
+
+### 3.1 System Design — Capture to synchronization
+
+![System Design: capture expenses, persist a browser queue, synchronize to Google Sheets, retry on failure and refresh after confirmation](system-design.png)
+
+- **Capture:** The app creates a UUID for a record containing its date, category, amount, description and optional receipt photo.
+- **Local Queue:** The pending job is persisted in local storage before the API request. The cache of confirmed records is kept separately from the pending queue.
+- **Synchronization:** The app submits the record over HTTPS. If the request fails, it retries while the app is active or when connectivity returns, reusing the UUID to check for a previously saved record.
+- **Confirmation & Review:** The queue item is cleared after the write is confirmed. Confirmed records are used for daily totals and monthly and annual dashboard views.
+
+This reduces the risk of duplicate writes, but is not a guarantee of exactly-once delivery under concurrent requests or partial receipt-photo writes. It also does not guarantee synchronization after the app is closed.
+
+### 3.2 Data Fields — What is stored in Google Sheets?
+
+![Data Fields: ten logical fields in Transactions columns A–J, a separate receipt-photo spreadsheet linked by UUID, and wallet name in Settings](data-fields.png)
+
+The main spreadsheet contains a **Transactions (A–J)** tab: ID (UUID), Date (Google Sheets date serial), Type (expense), Category, Description, Amount (number with up to two decimal places), CreatedAt (ISO timestamp), Month (YYYY-MM), Year and Status (`active` or `active-photo`). The field labels are logical names based on the column positions, not a claim about the exact capitalization of the sheet headers.
+
+- **Settings:** Stores the key–value pair for `wallet_name`, allowing the wallet title to be customized.
+- **Receipt Photos:** JPEG images are encoded as Base64, split into chunks where needed and stored in a separate private spreadsheet, linked to a transaction through its UUID.
+- **Backup:** Copies both spreadsheets to the owner's Google Drive.
+
+For app calculations, amounts are represented as integer cents (satang) to reduce floating-point rounding issues. The Master Prompt below is a starting point for a new app, so it suggests an AttachmentRef field and may use a different schema from this release.
+
+### 3.3 System Architecture — Web app, API and data storage
+
+![System Architecture: mobile web app, private authenticated ChatGPT Site with Worker JSON API, authorized Google Drive/Sheets connector, and the owner's private spreadsheets](system-architecture.png)
+
+The system has four layers:
+
+1. **Client:** Mobile web app launched from a browser or Home Screen icon, with a cache and pending synchronization queue.
+2. **Application:** A private ChatGPT Site serves the web assets and a Worker JSON API for validation, reading, saving, removing, retrieving photos, wallet settings, and backups. API requests check authentication and request origin.
+3. **Integration:** The Worker calls the authorized Google Drive/Sheets connector to read ranges, batch-update cells and copy files, without embedding passwords or API keys in the web interface.
+4. **Data Storage:** The owner's expense spreadsheet, receipt-photo spreadsheet and backup copies in Google Drive.
+
+Creating a Site does not automatically grant runtime access to Google Sheets. Check your own account permissions and verify a test write before using real records. The diagrams describe the released architecture without exposing the private Site URL, spreadsheet IDs, connector identifiers or personal data.
+
+## 4. Do you need ChatGPT Plus?
 
 To **build and publish using ChatGPT Sites** as described here, OpenAI currently lists **Plus, Pro, Business, and Enterprise** as eligible plans (checked January 2, 2027). Workspace permissions may affect availability. Plus is therefore an option for an individual creator, but not the only supported plan.
 
@@ -61,7 +101,7 @@ Building or editing a Site counts toward Codex usage under the applicable plan. 
 
 Adding an existing website to a phone's home screen is a browser feature, not a separate Plus-only capability. Opening a private Site still requires the appropriate access and account.
 
-## 4. Build your own app
+## 5. Build your own app
 
 1. **Prepare your accounts.** Open ChatGPT on the web or desktop app with Sites available. Connect your own Google Drive/Google Sheets account through Plugins/Apps and review the permissions requested.
 2. **Prepare your data store.** Create a new, restricted spreadsheet in your own Drive, for example `My Expense Tracker`, or ask ChatGPT to create one through your connection if supported. The master prompt below includes a suggested schema.
@@ -72,7 +112,7 @@ Adding an existing website to a phone's home screen is a browser feature, not a 
 
 If Sites or its connected Google Sheets access is unavailable in your account, ask AI to explain the limitation and create a fictional-data preview first. Do not expose a spreadsheet publicly or put passwords or API keys in the client as a workaround.
 
-## 5. Master prompt (copy and paste)
+## 6. Master prompt (copy and paste)
 
 Change the app name, currency, and expense categories to suit your needs. You do not need access to my personal application or its source repository.
 
@@ -170,7 +210,7 @@ Step 5: Test and hand over
 
 > Treat the prompt as a starting point, not a guarantee that every feature will work. Build incrementally and check the actual outcome before entering real financial information.
 
-## 6. Add the web app to your home screen
+## 7. Add the web app to your home screen
 
 ### iPhone (Safari)
 
@@ -194,7 +234,7 @@ Reference: [Google Chrome's Android web app guide](https://support.google.com/ch
 
 This approach does not require publishing a native app to the App Store or Play Store. A home screen icon does not, however, give a site every native app capability. Background synchronization and notifications, for example, need separate implementation and testing on your phone.
 
-## 7. A small thought
+## 8. A small thought
 
 We do not always need to start with a large application. Sometimes the best way to learn is to choose a small problem in our daily lives and use AI to turn an idea into something genuinely useful.
 
